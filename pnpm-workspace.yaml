@@ -7,6 +7,9 @@ overrides:
   tmp: ^0.2.7
   rollup: ^4.63.1
   yaml: ^2.9.0
+  domutils: ^4.1.2
+  effect: ^3.22.1
+  mysql2: ^3.26.1
 
 onlyBuiltDependencies:
   - "@prisma/client"
