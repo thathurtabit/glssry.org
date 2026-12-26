@@ -14,10 +14,10 @@ if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is required to initialize Prisma");
 }
 
-// Keep the pool well under the hosting account's max_user_connections (10).
+// Keep each pool to one connection because Next build workers can create separate pools.
 const connectionUrl = new URL(process.env.DATABASE_URL);
 if (!connectionUrl.searchParams.has("connectionLimit")) {
-  connectionUrl.searchParams.set("connectionLimit", "3");
+  connectionUrl.searchParams.set("connectionLimit", "1");
 }
 
 const adapter = new PrismaMariaDb(connectionUrl.toString());
